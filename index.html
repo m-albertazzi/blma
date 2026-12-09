@@ -127,7 +127,16 @@ table.req{width:100%;border-collapse:collapse;font-size:14px}table.req th{backgr
 .footer .ph{color:var(--ph-ink)}
 @media(max-width:900px){.shell{display:block}.sidebar{position:relative;height:auto}.hero{grid-template-columns:1fr}.hero-art{min-height:220px}.s4,.s6,.s8,.s12{grid-column:span 12}.agenda-summary{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.hero-copy{padding:30px 22px}.wrap{padding:14px}.nav{display:grid;grid-template-columns:repeat(2,1fr)}.event{grid-template-columns:62px 1fr}.event-chip{display:none}.day-meta{display:none}.phase-banner{align-items:flex-start}.phase-badge{display:none}.bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 26px}.map-hint{display:block}.card h2{font-size:26px}.agenda-title h2{font-size:30px}table.req{font-size:13px}}
+
+/* Full width layout (9 Dec 2026): content uses the whole screen width */
+.wrap{max-width:none;padding-left:clamp(22px,3.2vw,56px);padding-right:clamp(22px,3.2vw,56px)}.agenda-title,.hero-copy p{max-width:none}
+@media(max-width:600px){table.req{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 </style>
+<meta name="theme-color" content="#23305E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="BLMA Hub">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
 </head>
 <body>
 <div class="shell">
@@ -409,5 +418,6 @@ nav.addEventListener('click',function(e){const b=e.target.closest('[data-tab]');
 window.addEventListener('hashchange',function(){const t=decodeURIComponent(location.hash.slice(1));if(tabs.includes(t))show(t)});
 let initial='Overview';try{const h=decodeURIComponent(location.hash.slice(1));if(tabs.includes(h))initial=h}catch(e){}show(initial);
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 </body>
 </html>

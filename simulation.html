@@ -77,7 +77,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 footer{max-width:900px;margin:0 auto 30px;padding:0 18px;font-size:12.5px;color:var(--muted)}
 @media(max-width:640px){.mgrid{grid-template-columns:repeat(2,1fr);gap:8px 12px}.top .t{font-size:17px}.lead{font-size:17px}}
 .disclaim{border-left:4px solid var(--primary-2);background:var(--surface);padding:10px 14px;border-radius:8px;font-size:14.5px;margin:16px 0 4px}
+
+/* Full width layout (9 Dec 2026) */
+.top .in,#meters .in,main,footer{max-width:none;padding-left:clamp(18px,3.2vw,56px);padding-right:clamp(18px,3.2vw,56px)}
 </style>
+<meta name="theme-color" content="#23305E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="BLMA Hub">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
 </head>
 <body>
 <div class="top"><div class="in"><a href="index.html#Simulation">← Back to the Course Hub</a><span class="t">The Corridor Mandate</span><div class="ctrls"><button type="button" class="ctrl" id="btnRestart">Restart</button><button type="button" class="ctrl" id="btnFull">Full screen</button></div></div></div>
@@ -199,5 +207,6 @@ if(state.phase==='answered'&&!state.pending)state.phase='scene';
 render();
 })();
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 </body>
 </html>
