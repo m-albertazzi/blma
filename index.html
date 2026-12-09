@@ -419,5 +419,6 @@ window.addEventListener('hashchange',function(){const t=decodeURIComponent(locat
 let initial='Overview';try{const h=decodeURIComponent(location.hash.slice(1));if(tabs.includes(h))initial=h}catch(e){}show(initial);
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+<script src="assets/install.js" data-root="#app" data-home="^(|Overview)$" data-footer=".footer .wrap" defer></script>
 </body>
 </html>
