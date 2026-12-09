@@ -1,5 +1,5 @@
 /* Offline support and installable app: network first (so updates arrive), cache fallback when offline. Same-origin GET only. */
-var CACHE='blma-hub-v2';
+var CACHE='blma-hub-v3';
 var CORE=["./", "index.html", "simulation.html", "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png", "assets/install.js", "assets/hero-blma.jpg"];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
