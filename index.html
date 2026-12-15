@@ -134,6 +134,20 @@ table.req{width:100%;border-collapse:collapse;font-size:14px}table.req th{backgr
 
 /* Footer logo (9 Dec 2026): white ITCILO logo on the dark footer */
 .footer-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap}.footer-logo{display:block;width:150px;height:auto;flex:none}
+
+/* Start here, This week, slides, recordings, print (Dec 2026) */
+.start .steps3{list-style:none;counter-reset:st;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.start .steps3 li{counter-increment:st;position:relative;border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 58px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fff}
+.start .steps3 li::before{content:counter(st);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;display:grid;place-items:center}
+.start .steps3 strong{font-size:16px;line-height:1.3}.start .steps3 span{color:var(--muted,#5b5b5b);font-size:14px}
+.thisweek h3{margin:4px 0 2px}.tw-title{font-weight:700;margin:0 0 4px}.tw-when{margin:0 0 10px}
+.thisweek h4{margin:16px 0 6px;font-size:15px}.tw-mat{margin:0;padding-left:18px}.tw-mat li{margin:4px 0}
+.tw-sim{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--mist);border-left:4px solid var(--primary)}
+.slides{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.rec-note{font-size:14px;margin:12px 0 0}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+#print-area{display:none}
+@media print{body>*:not(#print-area){display:none!important}#print-area{display:block!important;font:11pt/1.4 "Noto Sans",Arial,sans-serif;color:#000}#print-area h1{font-size:18pt;margin:0 0 4pt}#print-area h2{font-size:13pt;margin:14pt 0 6pt}#print-area table{width:100%;border-collapse:collapse}#print-area th,#print-area td{border-bottom:1px solid #ccc;padding:4pt;text-align:left;vertical-align:top}#print-area .print-res .card{border:0;padding:0;box-shadow:none}#print-area a{color:#000}#print-area mark,#print-area .ph{background:none}}
 </style>
 <meta name="theme-color" content="#23305E">
 <link rel="manifest" href="manifest.webmanifest">
@@ -296,7 +310,7 @@ function stamp(){const n=new Date();const p=x=>String(x).padStart(2,'0');return 
 function vevent(s,dt){
   const local=(d,t)=>d.replace(/-/g,'')+'T'+t.replace(':','')+'00';
   const desc=[s.code+': '+s.title,'',s.desc||'','','Join Zoom: '+ZOOM_URL,'','ITCILO course '+(ACTIVITY_CODE?ACTIVITY_CODE+', ':'')+COURSE].join('\n');
-  return ['BEGIN:VEVENT','UID:blma-'+EDITION+'-'+s.code.toLowerCase().replace(/\s+/g,'-')+'@coursehub.itcilo','DTSTAMP:'+dt,'DTSTART;TZID=Europe/Rome:'+local(s.d,s.s),'DTEND;TZID=Europe/Rome:'+local(s.d,s.e),'SUMMARY:'+icsText(s.code+': '+s.title+' (BLMA, ITCILO)'),'DESCRIPTION:'+icsText(desc),'LOCATION:'+icsText('Zoom '+ZOOM_URL),'URL:'+ZOOM_URL,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsText(s.code+' starts in 15 minutes'),'TRIGGER:-PT15M','END:VALARM','END:VEVENT'];
+  return ['BEGIN:VEVENT','UID:blma-'+EDITION+'-'+s.code.toLowerCase().replace(/\s+/g,'-')+'@coursehub.itcilo','DTSTAMP:'+dt,'DTSTART;TZID=Europe/Rome:'+local(s.d,s.s),'DTEND;TZID=Europe/Rome:'+local(s.d,s.e),'SUMMARY:'+icsText(s.code+': '+s.title+' (BLMA, ITCILO)'),'DESCRIPTION:'+icsText(desc),'LOCATION:'+icsText('Zoom '+ZOOM_URL),'URL:'+ZOOM_URL,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsText(s.code+' starts in 30 minutes'),'TRIGGER:-PT30M','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsText(s.code+' is tomorrow'),'TRIGGER:-P1D','END:VALARM','END:VEVENT'];
 }
 function buildICS(list){const dt=stamp();const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ITCILO//BLMA Course Hub//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+icsText(COURSE+' (online sessions)'),'X-WR-TIMEZONE:Europe/Rome'].concat(VTIMEZONE);list.forEach(s=>{lines.push.apply(lines,vevent(s,dt))});lines.push('END:VCALENDAR');return lines.map(fold).join('\r\n')+'\r\n'}
 function download(name,text){const blob=new Blob([text],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},500)}
@@ -306,7 +320,7 @@ function downloadOne(code){const s=sessions.find(x=>x.code===code&&isZoom(x));if
 function copyZoom(btn){const done=()=>{const t=btn.textContent;btn.textContent='Copied';setTimeout(()=>{btn.textContent=t},1600)};try{navigator.clipboard.writeText(ZOOM_URL).then(done,()=>{})}catch(e){}}
 function zoomPanel(){
   const ready=!!ZOOM_URL, any=zoomSessions().length>0;
-  return '<div class="zoom-panel" role="region" aria-label="Online sessions on Zoom"><div><div class="kicker">Online sessions</div><h3>All webinars take place in the same Zoom room</h3><p>Times are Turin time (CEST). The calendar file converts them to your own time zone.</p></div><div class="event-actions" style="margin:0">'+
+  return '<div class="zoom-panel" role="region" aria-label="Online sessions on Zoom"><div><div class="kicker">Online sessions</div><h3>All webinars take place in the same Zoom room</h3><p>Times are Turin time (CEST). The calendar file converts them to your own time zone and reminds you 30 minutes before each session and the day before.</p></div><div class="event-actions" style="margin:0">'+
   (ready?'<a class="btn" href="'+esc(ZOOM_URL)+'" target="_blank" rel="noopener noreferrer">Join on Zoom ↗</a>':PH('Zoom link to be added'))+
   (any?'<button type="button" class="btn ghost" data-ics="all">Add all online sessions to calendar (.ics)</button>':'<span class="tbc" style="background:#ffffff1c;color:#fff;border-color:#ffffff60">Calendar files available once dates are confirmed</span>')+
   (ready?'<button type="button" class="btn ghost" data-copy="zoom">Copy Zoom link</button>':'')+'</div></div>';
@@ -315,7 +329,7 @@ function zoomPanel(){
 /* ---------- Pages ---------- */
 function overview(){
   return (SHOW_PLACEHOLDERS?'<div class="ph-banner"><strong>Draft for the '+EDITION+' edition.</strong> Built on the 2026 agenda. Highlighted items are still to be supplied: dates, activity code, Zoom link, eCampus links and the participant list. Resource persons will be announced once confirmed.</div>':'')+
-  '<section class="grid"><div class="card hero-card s8"><div class="kicker">Welcome to the '+EDITION+' cohort</div><h2>From the case for an agreement to the negotiating table</h2><p>This blended course builds foundational knowledge of bilateral labour migration agreements, takes you through a full negotiation simulation in Turin, and ends with an individual action plan for your own country context.</p><span class="tag">Labour migration governance</span><span class="tag">Fair recruitment</span><span class="tag">Negotiation</span><span class="tag">Social dialogue</span></div>'+
+  '<section class="grid">'+startHere()+thisWeek()+'<div class="card hero-card s8"><div class="kicker">Welcome to the '+EDITION+' cohort</div><h2>From the case for an agreement to the negotiating table</h2><p>This blended course builds foundational knowledge of bilateral labour migration agreements, takes you through a full negotiation simulation in Turin, and ends with an individual action plan for your own country context.</p><span class="tag">Labour migration governance</span><span class="tag">Fair recruitment</span><span class="tag">Negotiation</span><span class="tag">Social dialogue</span></div>'+
   '<div class="card s4"><div class="kicker">Your course journey</div><div class="stat">60</div><p>learning hours over three phases</p><p class="small muted">'+val(EDITION_DATES,'2027 course dates')+'</p></div>'+
   '<div class="s12">'+zoomPanel()+'</div>'+
   '<div class="card s12"><h3>The three phases</h3><div class="grid">'+
@@ -335,7 +349,7 @@ function eventHTML(s){
   if(s.people&&s.people.length)html+='<ul class="event-people">'+s.people.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>';
   if(isZoom(s)){
     const lt=localTime(s);
-    html+='<div class="event-actions">'+(ZOOM_URL?'<a class="btn" href="'+esc(ZOOM_URL)+'" target="_blank" rel="noopener noreferrer">Join on Zoom ↗</a>':'')+(s.d&&ZOOM_URL?'<button type="button" class="btn ghost" data-ics="'+esc(s.code)+'">Add to calendar</button>':'<span class="tbc">Date to be confirmed</span>')+(lt?'<span class="localtime">'+esc(lt)+'</span>':'')+'</div>';
+    html+=slidesHTML(s);html+='<div class="event-actions">'+(ZOOM_URL?'<a class="btn" href="'+esc(ZOOM_URL)+'" target="_blank" rel="noopener noreferrer">Join on Zoom ↗</a>':'')+(s.d&&ZOOM_URL?'<button type="button" class="btn ghost" data-ics="'+esc(s.code)+'">Add to calendar</button>':'<span class="tbc">Date to be confirmed</span>')+(lt?'<span class="localtime">'+esc(lt)+'</span>':'')+'</div>';
   }
   return html+'</div><span class="event-chip">'+chip+'</span></div>';
 }
@@ -352,7 +366,7 @@ function phaseDays(fn){return dayKeys(fn).map(k=>dayHTML(k,fn)).join('')}
 function timetable(){
   const onlineF=s=>s.type==='online',resF=s=>['residential','group','pause'].includes(s.type),followF=s=>s.type==='followup';
   const nRes=sessions.filter(s=>s.type==='residential'||s.type==='group').length;
-  return '<div class="agenda-head"><div class="agenda-title"><div class="kicker">Your course journey</div><h2>Agenda at a glance</h2><p class="muted">The complete course timetable in three phases. All times are Turin time (CEST). Click any day to open or close its sessions. Structure based on the 2026 edition; '+EDITION+' dates and resource persons to be confirmed.</p></div></div>'+zoomPanel()+
+  return '<div class="agenda-head"><div class="agenda-title"><div class="kicker">Your course journey</div><h2>Agenda at a glance</h2><p class="muted">The complete course timetable in three phases. All times are Turin time (CEST). Click any day to open or close its sessions. Structure based on the 2026 edition; '+EDITION+' dates and resource persons to be confirmed.</p></div></div>'+zoomPanel()+recNote()+
   '<div class="agenda-summary"><div class="summary-box"><strong>6</strong><span class="small">online webinars</span></div><div class="summary-box"><strong>5</strong><span class="small">residential days</span></div><div class="summary-box"><strong>'+nRes+'</strong><span class="small">residential sessions, including 6 simulation steps</span></div><div class="summary-box"><strong>2</strong><span class="small">wrap-up webinars</span></div></div>'+
   '<div class="filter" role="group" aria-label="Filter activities"><button type="button" class="active" data-filter="all">All activities</button><button type="button" data-filter="online">Online</button><button type="button" data-filter="residential">Turin sessions</button><button type="button" data-filter="group">Negotiation simulation</button><button type="button" data-filter="followup">Wrap-up</button></div>'+
   '<div class="agenda-phase"><div class="phase-banner"><div><h3>01 · Online phase</h3><p>'+val(PHASE_DATES.online,'dates')+' · self-guided modules, webinars, quizzes, forum and the Country Briefing</p></div><span class="phase-badge">Online · Zoom</span></div><div class="agenda-days">'+phaseDays(onlineF)+'<div class="assign"><strong>Country Briefing due</strong> at the end of Week 3 '+PH('date')+'. It feeds directly into the negotiation simulation.</div></div></div>'+
@@ -401,6 +415,47 @@ function resources(){
 function survey(){
   return '<div class="card hero-card"><div class="kicker">Course Hub pilot</div><h2>Share your feedback</h2><p>The Course Hub is a new tool that we are testing as a pilot. Your views help us improve it for future editions of this course and for other training activities.</p><p class="small muted">The feedback form is on the eCampus: five short questions, about two minutes, and your answers are anonymous. You may be asked to log in to the eCampus first.</p><p>'+(FEEDBACK_URL?'<a class="primary" href="'+esc(FEEDBACK_URL)+'" target="_blank" rel="noopener noreferrer">Open the feedback form ↗</a>':PH('eCampus feedback form link'))+'</p></div>';
 }
+
+/* ---------- Start here, This week, slides, recordings and print (Dec 2026, from the 2026 pilot feedback) ---------- */
+const ECAMPUS_URL='';             /* [eCampus course page, where the session recordings are] */
+const SIM_WEEK=3, SIM_WEEK_LABEL='Week 3 of the online phase', SIM_TITLE='The Corridor Mandate';
+let SLIDES={};                    /* loaded from slides/slides.json: { "Session code": [ {"title": "...", "file": "slides/file.pdf"} ] } */
+function weekOf(s){return s.w||+(((s.k||'').match(/Week (\d+)/)||[])[1])||0}
+function slidesFor(code){return (SLIDES[code]||[]).filter(x=>x&&x.file)}
+function slidesHTML(s){const l=slidesFor(s.code);return l.length?'<div class="slides">'+l.map(x=>'<a class="btn ghost" href="'+esc(x.file)+'" target="_blank" rel="noopener">Slides: '+esc(x.title||s.title)+' (PDF) ↗</a>').join('')+'</div>':''}
+function recNote(){return '<p class="rec-note"><strong>Recordings</strong> of the live sessions are available on the eCampus, not on the Course Hub. '+(ECAMPUS_URL?'<a href="'+esc(ECAMPUS_URL)+'" target="_blank" rel="noopener noreferrer">Open the eCampus ↗</a>':PH('eCampus link'))+'</p>'}
+function liveDated(){return sessions.filter(s=>isZoom(s)&&s.d&&s.s&&!s.alt).sort((a,b)=>toDate(a.d,a.s)-toDate(b.d,b.s))}
+function nextSession(){const now=Date.now();return liveDated().find(s=>toDate(s.d,s.e||s.s)>now)||null}
+function lastSession(){const now=Date.now();return liveDated().filter(s=>toDate(s.d,s.e||s.s)<=now).pop()||null}
+function dayLong(d){const dt=new Date(d+'T12:00:00Z');return WEEKDAYS[dt.getUTCDay()]+' '+dt.getUTCDate()+' '+MONTHS_LONG[dt.getUTCMonth()]+' '+dt.getUTCFullYear()}
+function startHere(){
+  const any=zoomSessions().length>0;
+  return '<div class="card s12 start"><div class="kicker">Start here</div><h3>Get set up in three steps</h3><ol class="steps3">'+
+  '<li><strong>Check the timetable</strong><span>Every live session, in Turin time and in your own time.</span><button type="button" class="btn ghost" data-go="Timetable">Open the timetable</button></li>'+
+  '<li><strong>Add the sessions to your calendar</strong><span>One file adds every live session, with reminders 30 minutes before and the day before.</span>'+(any?'<button type="button" class="btn" data-ics="all">Add all sessions to my calendar</button>':PH('available once the dates and the Zoom link are confirmed'))+'</li>'+
+  '<li><strong>Play the simulation in '+esc(SIM_WEEK_LABEL)+'</strong><span>'+esc(SIM_TITLE)+': 15 to 25 minutes, on your own, to prepare the group work.</span><a class="btn ghost" href="simulation.html">Start the simulation</a></li></ol>'+
+  '<p class="small muted" style="margin:12px 0 0">Prefer paper? <button type="button" class="linkbtn" data-print>Print or save the timetable and readings as PDF</button></p></div>';
+}
+function thisWeek(){
+  const n=nextSession(),l=lastSession(),first=sessions.find(s=>isZoom(s));let h='<div class="card s12 thisweek"><div class="kicker">This week</div>';
+  if(n){const lt=localTime(n);
+    h+='<h3>Next live session: '+esc(n.code)+'</h3><p class="tw-title">'+esc(n.title)+'</p><p class="tw-when">'+esc(dayLong(n.d))+', '+n.s+' to '+n.e+' Turin time'+(lt?'<br><span class="small muted">'+esc(lt)+'</span>':'')+'</p>'+
+    '<div class="event-actions">'+(ZOOM_URL?'<a class="btn" href="'+esc(ZOOM_URL)+'" target="_blank" rel="noopener noreferrer">Join the session on Zoom ↗</a>':PH('Zoom link to be added'))+(ZOOM_URL?'<button type="button" class="btn ghost" data-ics="'+esc(n.code)+'">Add to calendar</button>':'')+'</div>';
+  }else if(liveDated().length){h+='<h3>All live sessions have taken place</h3><p>Thank you for taking part. The slides and readings stay available below.</p>'}
+  else{h+='<h3>First live session: '+esc(first?first.code:'')+'</h3><p class="tw-title">'+esc(first?first.title:'')+'</p><p>'+PH('date, time and Zoom link to be confirmed')+'</p>'}
+  if(n&&weekOf(n)===SIM_WEEK)h+='<div class="tw-sim"><strong>Simulation this week.</strong> Play '+esc(SIM_TITLE)+' before your group meets. <a href="simulation.html">Start the simulation →</a></div>';
+  const ls=l?slidesFor(l.code):[];
+  h+='<h4>Supporting materials</h4><ul class="tw-mat">'+(ls.length?ls.map(x=>'<li><a href="'+esc(x.file)+'" target="_blank" rel="noopener">Slides from '+esc(l.code)+': '+esc(x.title||l.title)+' (PDF) ↗</a></li>').join(''):'<li>Slides are posted under each session in the timetable once it has taken place.</li>')+
+  '<li><button type="button" class="linkbtn" data-go="Resources">Readings and key instruments</button></li></ul>'+recNote()+'</div>';
+  return h;
+}
+function printView(){
+  let a=document.getElementById('print-area');if(!a){a=document.createElement('div');a.id='print-area';document.body.appendChild(a)}
+  const rows=sessions.filter(s=>s.type!=='pause').map(s=>'<tr><td>'+(s.d?esc(dayLong(s.d)):esc((s.k||'').replace('|',', '))+' (date to be confirmed)')+'</td><td>'+(s.s?esc(s.s+(s.e?' to '+s.e:'')):'to be confirmed')+'</td><td><strong>'+esc(s.code||'')+'</strong> '+esc(s.title||'')+'</td></tr>').join('');
+  a.innerHTML='<h1>'+esc(COURSE)+'</h1><p>'+esc(EDITION_DATES)+' · ITCILO Course Hub · '+esc(location.href.split('#')[0])+'</p><h2>Timetable (Turin time)</h2><table><thead><tr><th>Date</th><th>Time</th><th>Session</th></tr></thead><tbody>'+rows+'</tbody></table>'+(ZOOM_URL?'<p>All live sessions: '+esc(ZOOM_URL)+'</p>':'')+'<p>Recordings of the live sessions are available on the eCampus.</p><div class="print-res">'+resources()+'</div>';
+  setTimeout(()=>window.print(),50);
+}
+try{fetch('slides/slides.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{SLIDES=j||{};const c=decodeURIComponent(location.hash.slice(1))||'Overview';if(c==='Overview'||c==='Timetable')show(c)}).catch(()=>{})}catch(e){}
 const pages={Overview:overview,Timetable:timetable,Participants:participants,Simulation:simulation,Resources:resources,Survey:survey};
 
 /* ---------- static slots ---------- */
@@ -412,6 +467,8 @@ document.getElementById('footer-feedback').innerHTML=FEEDBACK_URL?'<a href="'+es
 nav.innerHTML=tabs.map(t=>'<button type="button" data-tab="'+t+'">'+t+'</button>').join('');
 function bindTimetable(){document.querySelectorAll('.filter button').forEach(btn=>btn.addEventListener('click',function(){document.querySelectorAll('.filter button').forEach(b=>b.classList.toggle('active',b===btn));const type=btn.dataset.filter;document.querySelectorAll('.day').forEach(day=>{let visible=false;day.querySelectorAll('.event').forEach(ev=>{const ph=ev.dataset.phase;const show=type==='all'||ph===type||(ph==='pause'&&type==='residential');ev.classList.toggle('hidden',!show);if(show&&ph!=='pause')visible=true});day.classList.toggle('hidden',!visible)});document.querySelectorAll('.agenda-phase').forEach(p=>p.classList.toggle('hidden',!p.querySelector('.day:not(.hidden)')))}))}
 app.addEventListener('click',function(e){
+  const go=e.target.closest('[data-go]');if(go){e.preventDefault();show(go.dataset.go);return}
+  if(e.target.closest('[data-print]')){printView();return}
   const ics=e.target.closest('[data-ics]');if(ics){if(ics.dataset.ics==='all')downloadAll();else downloadOne(ics.dataset.ics);return}
   const cp=e.target.closest('[data-copy]');if(cp){copyZoom(cp);return}
   const rg=e.target.closest('[data-region]');if(rg){pdRegion=rg.dataset.region;app.innerHTML=participants();drawMap()}

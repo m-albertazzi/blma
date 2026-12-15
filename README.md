@@ -59,3 +59,19 @@ Pending technical validation. The instrument readings and practice notes listed 
 ## Tests run before publishing
 
 Every tab at 1400 px and 390 px in two time zones (no errors, no horizontal overflow); all 20 playable paths reach an ending; the gated option locks and unlocks as designed; every flag set is read later; no fixed strategy maximizes all four indicators; calendar files parsed with `Europe/Rome` start times (tested with sample dates).
+
+## Slides and recordings
+
+Presentations are published on the hub as PDF files; recordings stay on the eCampus only.
+
+1. The course team puts the PowerPoint files in the shared Drive or SharePoint folder.
+2. Each file is converted to PDF and added to the `slides/` folder of this repository.
+3. `slides/slides.json` lists them under the session code exactly as in the timetable (for example "Webinar 1"), for example `"KEY": [ { "title": "Opening presentation", "file": "slides/file.pdf" } ]`.
+4. A "Slides (PDF)" button then appears under that session in the timetable, and the latest slides appear in the "This week" card on the Overview.
+
+The hub is public: only publish slides that the presenters have agreed to share publicly.
+
+## Calendar reminders
+
+Calendar files (.ics) carry two reminders for each live session: 30 minutes before and the day before.
+

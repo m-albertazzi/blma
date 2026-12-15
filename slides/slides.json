@@ -1,0 +1,3 @@
+{
+  "_how": "List the slides of each session under its exact session code, as in the timetable. Example: \"Webinar 1\": [ { \"title\": \"Opening presentation\", \"file\": \"slides/webinar-1-opening.pdf\" } ]. Put the PDF files in this slides folder."
+}
