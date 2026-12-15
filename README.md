@@ -73,5 +73,5 @@ The hub is public: only publish slides that the presenters have agreed to share 
 
 ## Calendar reminders
 
-Calendar files (.ics) carry two reminders for each live session: 30 minutes before and the day before.
+Calendar files (.ics) carry two reminders for each live session: 30 minutes before and 10 minutes before.
 
